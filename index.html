@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cyber Hygiene - Platformë Edukative</title>
+    <!-- Font Awesome CDN -->
+     
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Doto:wght@100..900&family=Edu+AU+VIC+WA+NT+Pre:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Sour+Gummy:ital,wght@0,100..900;1,100..900&family=Ubuntu+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0a0f2e 0%, #1a1d47 50%, #2c3e50 100%);
+            min-height: 100vh;
+            color: #333;
+            padding-top: 120px;
+        }
+
+        /* Fixed Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            padding: 20px 0;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #0a0f2e;
+        }
+
+        /* Logo container - you can insert your SVG logo here */
+    
+        
+        /* Replace the content inside .logo-icon with your SVG:
+           Example: <svg>your logo svg code here</svg> */
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-item {
+            color: #4a5568;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        .nav-item:hover, .nav-item.active {
+            color: #1e3a8a;
+            background: rgba(30, 58, 138, 0.1);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Sections */
+        .section {
+            display: none;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(30px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        /* Hero Section with Background Image */
+        .hero {
+            text-align: center;
+            padding: 80px 0;
+            background: linear-gradient(rgba(30, 58, 138, 0.9), rgba(59, 130, 246, 0.5)), url('https://www.dataguard.com/hs-fs/hubfs/240319_CyberSecurity_10.png?noresize&width=390&height=400&name=240319_CyberSecurity_10.png') center/cover;
+            /* Replace 'YOUR_BACKGROUND_IMAGE_URL_HERE' with your image URL */
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            margin-bottom: 60px;
+            box-shadow: 0 20px 60px rgba(255, 249, 249, 0.2);
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e0e7ff, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3em;
+            color: #e0e7ff;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .hero-description {
+            font-size: 1.2em;
+            line-height: 1.7;
+            color: #cbd5e1;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            padding: 18px 36px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(30, 58, 138, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(30, 58, 138, 0.5);
+        }
+
+        /* Symmetric Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin: 60px 0;
+            align-items: stretch;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8em;
+            margin: 0 auto 24px;
+        }
+
+        .card h3 {
+            font-size: 1.4em;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 16px;
+        }
+
+        .card p {
+            color: #6b7280;
+            line-height: 1.6;
+            font-size: 1em;
+            flex-grow: 1;
+        }
+
+        /* Symmetric Statistics */
+        .statistics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-card span:last-child {
+            color: #6b7280;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        /* Quiz Styles */
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            margin-bottom: 40px;
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .quiz-header h2 {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 16px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 30px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .question-card {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-left: 4px solid #1e3a8a;
+        }
+
+        .question-text {
+            font-size: 1.4em;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 24px;
+        }
+
+        .options {
+            display: grid;
+            gap: 16px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1em;
+        }
+
+        .option:hover {
+            border-color: #1e3a8a;
+            background: #f0f6ff;
+        }
+
+        .option.selected {
+            border-color: #1e3a8a;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+        }
+
+        .quiz-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: white;
+            box-shadow: 0 10px 20px rgba(30, 58, 138, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(30, 58, 138, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #4b5563;
+        }
+
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Analyzer Styles */
+        .analyzer-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            margin-bottom: 40px;
+        }
+
+        .analyzer-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .analyzer-header h2 {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: #1f2937;
+            margin-bottom: 16px;
+        }
+
+        .description {
+            font-size: 1.2em;
+            color: #6b7280;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+
+        .form-textarea {
+            width: 100%;
+            height: 200px;
+            padding: 20px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-family: 'Fira Code', 'Monaco', monospace;
+            font-size: 14px;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            border-color: #1e3a8a;
+            box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.1);
+        }
+
+        .analyzer-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .analysis-results {
+            margin-top: 40px;
+            display: none;
+        }
+
+        .risk-assessment {
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            text-align: center;
+            color: white;
+        }
+
+        .risk-title {
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .risk-level {
+            font-size: 2em;
+            font-weight: 800;
+            margin: 20px 0;
+        }
+
+        .issues-section, .recommendations-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .issues-section {
+            border-left: 4px solid #f59e0b;
+        }
+
+        .recommendations-section {
+            border-left: 4px solid #10b981;
+        }
+
+        .section-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1f2937;
+        }
+
+        .issues-list, .recommendations-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .issues-list li, .recommendations-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+            color: #4b5563;
+            font-size: 1.05em;
+        }
+
+        .issues-list li:last-child, .recommendations-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* 4 Symmetric Simulations */
+        .simulations-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            margin-bottom: 40px;
+        }
+
+        .simulation-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .simulation-card {
+            background: #f9fafb;
+            border-radius: 16px;
+            padding: 30px;
+            border: 1px solid #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .simulation-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .email-example, .website-example, .password-example, .social-example {
+            border: 2px solid;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .email-example.fake, .website-example.fake, .password-example.weak, .social-example.fake {
+            border-color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .email-example.real, .website-example.real, .password-example.strong, .social-example.real {
+            border-color: #10b981;
+            background: #ecfdf5;
+        }
+
+        .email-example:hover, .website-example:hover, .password-example:hover, .social-example:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            display: none;
+            font-weight: 500;
+        }
+
+        .feedback.correct {
+            background: #ecfdf5;
+            color: #065f46;
+            border-left: 4px solid #10b981;
+        }
+
+        .feedback.incorrect {
+            background: #fef2f2;
+            color: #991b1b;
+            border-left: 4px solid #ef4444;
+        }
+
+        /* Tips Styles */
+        .tips-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(181, 168, 168, 0.15);
+            margin-bottom: 40px;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .tip-card {
+            background: #f9fafb;
+            padding: 30px;
+            border-radius: 16px;
+            border-left: 4px solid #1e3a8a;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .tip-icon {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            color: #1e3a8a;
+        }
+
+        .tip-card h3 {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 20px;
+        }
+
+        .tip-card ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+        }
+
+        .tip-card li {
+            padding: 8px 0;
+            color: #4b5563;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .tip-card li::before {
+            content: '•';
+            color: #1e3a8a;
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Regular Footer (not sticky) */
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 60px 0 40px;
+            margin-top: 80px;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            color: #1f2937;
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .footer-section p, .footer-section li {
+            color: #6b7280;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section a {
+            color: #6b7280;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #1e3a8a;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #e5e7eb;
+            color: #6b7280;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar-container {
+                flex-direction: column;
+                gap: 20px;
+                padding: 20px;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .cards-grid,
+            .statistics,
+            .simulation-grid,
+            .tips-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .quiz-container,
+            .analyzer-container,
+            .simulations-container,
+            .tips-container {
+                padding: 30px 20px;
+            }
+
+            body {
+                padding-top: 160px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-top: 200px;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            .card,
+            .tip-card,
+            .simulation-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fixed Navigation -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <div class="logo-icon">
+                    <!-- Replace this with your SVG logo -->
+                    <img src="Blue Modern Illustrative IT Security Firm Logo (1).png" alt="Website Logo" width="100px">
+                </div>
+                <span> Cyber Hygiene</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#" class="nav-item active" onclick="showSection('home')">Faqja Kryesore</a>
+                <a href="#" class="nav-item" onclick="showSection('quiz')">Quiz Interaktiv</a>
+                <a href="#" class="nav-item" onclick="showSection('simulations')">Shembuj Praktikë</a>
+                <a href="#" class="nav-item" onclick="showSection('tips')">Këshilla</a>
+                <a href="#" class="nav-item" onclick="showSection('analyzer')">Analizuesi</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- HOME SECTION -->
+        <div id="home" class="section active">
+            <div class="hero">
+                <h1>Cyber Hygiene</h1>
+                <p class="subtitle">Platformë Edukative për Sigurinë Kibernetike</p>
+                <p class="hero-description">
+                    Cyber Hygiene përfshin praktikat dhe masat që përdorim për të mbrojtur veten dhe të dhënat tona në botën digjitale. 
+                    Ashtu siç kemi higjienën personale për të mbrojtur shëndetin fizik, kemi nevojë për higjienë kibernetike për të mbrojtur sigurinë tonë online.
+                </p>
+                <a href="#" class="cta-button" onclick="showSection('analyzer')">
+                    <i class="fas fa-search"></i> Analizo email-in tënd
+                </a>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3>Fjalëkalime të Forta</h3>
+                    <p>Përdorni fjalëkalime unike dhe komplekse për çdo llogari. Aktivizoni autentifikimin me dy faktor (2FA).</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-fish"></i>
+                    </div>
+                    <h3>Njohja e Phishing-ut</h3>
+                    <p>Mësoni të identifikoni email-e dhe website-e të dyshimta që tentojnë të vjedhin informacionin tuaj.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <h3>Përditësimet e Rregullta</h3>
+                    <p>Mbajini software-in dhe sistemet operative të përditësuara për të mbyllur vulnerabilitetet e sigurisë.</p>
+                </div>
+                
+                <div class="card">
+                    <div class="card-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>Privatësia Online</h3>
+                    <p>Kufizoni sa informacion ndani online dhe kontrolloni parametrat e privatësisë në rrjetet sociale.</p>
+                </div>
+            </div>
+
+            <div class="statistics">
+                <div class="stat-card">
+                    <span class="stat-number">81%</span>
+                    <span>e sulmeve kibernetike përdorin fjalëkalime të dobëta</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">95%</span>
+                    <span>e breach-eve të të dhënave janë nga gabimi human</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">1 në 4</span>
+                    <span>persona kanë qenë viktimë e phishing-ut</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ SECTION -->
+        <div id="quiz" class="section">
+            <div class="quiz-container">
+                <div class="quiz-header">
+                    <h2><i class="fas fa-brain"></i> Quiz i Sigurisë Kibernetike</h2>
+                    <p>Testoni njohuritë tuaja për sigurinë kibernetike</p>
+                    
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                    <p id="questionCounter">Pyetja 1 nga 10</p>
+                </div>
+                
+                <div id="quizContent">
+                    <!-- Quiz questions will be populated by JavaScript -->
+                </div>
+                
+                <div class="quiz-controls">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>
+                        <i class="fas fa-arrow-left"></i> Më parë
+                    </button>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>
+                        Më pas <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()" style="display: none;">
+                        <i class="fas fa-bullseye"></i> Përgjigjja Finale
+                    </button>
+                </div>
+                
+                <div id="quizResult" style="display: none;">
+                    <!-- Results will be shown here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- EMAIL ANALYZER SECTION -->
+        <div id="analyzer" class="section">
+            <div class="analyzer-container">
+                <div class="analyzer-header">
+                    <h2><i class="fas fa-search"></i> Analizuesi i Email-eve</h2>
+                    <p class="description">Ngjit email-in që ke marrë dhe ne do ta analizojmë për shenja phishing-u:</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="emailContent" class="form-label">Ngjit përmbajtjen e email-it këtu:</label>
+                    <textarea 
+                        id="emailContent" 
+                        class="form-textarea"
+                        placeholder="Ngjit këtu email-in që dëshiron ta analizosh...
+
+Shembull:
+From: security@paypal.com
+Subject: Account Suspended - Action Required
+Message: Your PayPal account has been suspended due to suspicious activity. Click here to verify: https://paypal-verify.com/login"
+                    ></textarea>
+                </div>
+                
+                <div class="analyzer-controls">
+                    <button class="btn btn-primary" onclick="analyzeEmail()">
+                        <i class="fas fa-search"></i> Analizo Email-in
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearAnalysis()">
+                        <i class="fas fa-trash"></i> Pastro
+                    </button>
+                </div>
+                
+                <div id="analysisResults" class="analysis-results">
+                    <div id="riskLevel" class="risk-assessment">
+                        <h3 id="riskTitle" class="risk-title"><i class="fas fa-shield-alt"></i> Rezultati i Analizës</h3>
+                        <div id="riskScore" class="risk-level">DUKE ANALIZUAR...</div>
+                        <div id="riskMessage"></div>
+                    </div>
+                    
+                    <div id="detectedIssues" class="issues-section" style="display: none;">
+                        <h4 class="section-title"><i class="fas fa-exclamation-triangle"></i> Shenja të dëmtuara të zbuluara:</h4>
+                        <ul id="issuesList" class="issues-list"></ul>
+                    </div>
+                    
+                    <div id="recommendations" class="recommendations-section">
+                        <h4 class="section-title"><i class="fas fa-lightbulb"></i> Rekomandimet tona:</h4>
+                        <ul id="recommendationsList" class="recommendations-list"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SIMULATIONS SECTION -->
+        <div id="simulations" class="section">
+            <div class="simulations-container">
+                <div class="analyzer-header">
+                    <h2><i class="fas fa-bullseye"></i> Shembuj Praktikë</h2>
+                    <p class="description">Mësoni të identifikoni rreziqet kibernetike nëpërmjet simulimeve</p>
+                </div>
+                
+                <div class="simulation-grid">
+                    <!-- Simulation 1: Email Identification -->
+                    <div class="simulation-card">
+                        <h3 class="simulation-title">
+                            <i class="fas fa-envelope"></i> Identifikimi i Email-eve të Dyshimtë
+                        </h3>
+                        <p>Zgjidhni cili email është i sigurt dhe cili është phishing:</p>
+                        
+                        <div class="email-example fake" onclick="selectEmail('fake', this)">
+                            <div style="font-weight: bold; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #ccc;">
+                                Nga: security@paypaI.com (vini re 'I' në vend të 'l')
+                                <br>Subjekti: URGJENT! Llogaria juaj do të mbyllet
+                            </div>
+                            <p><strong>E dashur përdorues,</strong></p>
+                            <p>Llogaria juaj PayPal do të mbyllet brenda 24 orëve për shkak të aktivitetit të dyshimtë. Klikoni menjëherë për të konfirmuar identitetin tuaj:</p>
+                            <p><a href="#" style="color: #e53e3e;">www.paypaI-security.com/verify</a></p>
+                            <p>Faleminderit,<br>Ekipi i PayPal</p>
+                        </div>
+                        
+                        <div class="email-example real" onclick="selectEmail('real', this)">
+                            <div style="font-weight: bold; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #ccc;">
+                                Nga: service@paypal.com
+                                <br>Subjekti: Konfirmimi i transaksionit tuaj
+                            </div>
+                            <p><strong>Përshëndetje [Emri juaj],</strong></p>
+                            <p>Ju kemi dërguar këtë email për të konfirmuar transaksionin tuaj prej $25.00 te Store XYZ më datë 15 Dhjetor 2024.</p>
+                            <p>Për të parë detajet e plota, kyçuni në llogarinë tuaj PayPal.</p>
+                            <p>Nëse nuk e keni bërë këtë transaksion, na kontaktoni menjëherë.</p>
+                            <p>Me respekt,<br>PayPal</p>
+                        </div>
+                        
+                        <div id="emailFeedback" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Simulation 2: Website Security -->
+                    <div class="simulation-card">
+                        <h3 class="simulation-title">
+                            <i class="fas fa-globe"></i> Identifikimi i Website-ve të Sigurta
+                        </h3>
+                        <p>Zgjidhni cili website është i sigurt për login:</p>
+                        
+                        <div class="website-example fake" onclick="selectWebsite('fake', this)">
+                            <div style="background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ccc;">
+                                <span style="color: #999;"><i class="fas fa-unlock"></i> http://bankofamerica-security.net/login</span>
+                            </div>
+                            <p><strong>Shenja të dyshimta:</strong></p>
+                            <ul style="margin-left: 20px; color: #6b7280;">
+                                <li>Nuk ka HTTPS (asnjë "s" pas http)</li>
+                                <li>Domain i dyshimtë (.net në vend të .com)</li>
+                                <li>Mungesë e ikonës së sigurt</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="website-example real" onclick="selectWebsite('real', this)">
+                            <div style="background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ccc;">
+                                <span style="color: #10b981;"><i class="fas fa-lock"></i> https://www.bankofamerica.com/login</span>
+                            </div>
+                            <p><strong>Shenja të sigurta:</strong></p>
+                            <ul style="margin-left: 20px; color: #6b7280;">
+                                <li>HTTPS i aktivizuar</li>
+                                <li>Domain i saktë zyrtar</li>
+                                <li>Ikona e sigurisë e dukshme</li>
+                            </ul>
+                        </div>
+                        
+                        <div id="websiteFeedback" class="feedback"></div>
+                    </div>
+                    
+                    <!-- Simulation 3: Password Strength -->
+                    <div class="simulation-card">
+                        <h3 class="simulation-title">
+                            <i class="fas fa-key"></i> Vlerësimi i Fjalëkalimeve
+                        </h3>
+                        <p>Zgjidhni cili fjalëkalim është më i sigurt:</p>
+                        
+                        <div class="password-example weak" onclick="selectPassword('weak', this)">
+                            <h4 style="color: #1f2937; margin-bottom: 15px;">Fjalëkalimi A: <code style="background: #f3f4f6; padding: 4px 8px; border-radius: 4px;">123456</code></h4>
+                            <p><strong>Dobësi:</strong></p>
+                            <ul style="margin-left: 20px; color: #6b7280;">
+                                <li>Shumë i shkurtër</li>
+                                <li>Vetëm numra</li>
+                                <li>I parashikueshëm</li>
+                                <li>Ndër fjalëkalimet më të përdorura</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="password-example strong" onclick="selectPassword('strong', this)">
+                            <h4 style="color: #1f2937; margin-bottom: 15px;">Fjalëkalimi B: <code style="background: #f3f4f6; padding: 4px 8px; border-radius: 4px;">M3$hT@r1-2024!</code></h4>
+                            <p><strong>Përparësi:</strong></p>
+                            <ul style="margin-left: 20px; color: #6b7280;">
+                                <li>Më shumë se 12 karaktere</li>
+                                <li>Kombinon shkronja, numra dhe simbole</li>
+                                <li>Shkronja të mëdha dhe të vogla</li>
+                                <li>Jo i parashikueshëm</li>
+                            </ul>
+                        </div>
+                        
+                        <div id="passwordFeedback" class="feedback"></div>
+                    </div>
+
+                    <!-- Simulation 4: Social Media Privacy -->
+                    <div class="simulation-card">
+                        <h3 class="simulation-title">
+                            <i class="fas fa-users"></i> Privatësia në Rrjetet Sociale
+                        </h3>
+                        <p>Zgjidhni cilin post duhet ta shmangni:</p>
+                        
+                        <div class="social-example fake" onclick="selectSocial('fake', this)">
+                            <div style="background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ccc;">
+                                <strong>Post:</strong> "Jam në pushime në Spanjë! Shtëpia është e zbrazët për 2 javë. Numri im i ri i telefonit është 069-123-4567."
+                            </div>
+                            <p><strong>Probleme sigurie:</strong></p>
+                            <ul style="margin-left: 20px; color: #6b7280;">
+                                <li>Zbulim i lokacionit aktual</li>
+                                <li>Informim se shtëpia është e zbrazët</li>
+                                <li>Ndarje e numrit të telefonit</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="social-example real" onclick="selectSocial('real', this)">
+                            <div style="background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px solid #ccc;">
+                                <strong>Post:</strong> "Foto të bukura nga pushimet e kaluar. Faleminderit për kujtimet e mrekullueshme!"
+                            </div>
+                            <p><strong>Praktika të mira:</strong></p>
+                            <ul style="margin-left: 20px; color: #6b7280;">
+                                <li>Nuk zbulon lokacionin aktual</li>
+                                <li>Nuk jep informata personale</li>
+                                <li>Ndan përvoja pa rreziqe sigurie</li>
+                            </ul>
+                        </div>
+                        
+                        <div id="socialFeedback" class="feedback"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TIPS SECTION -->
+        <div id="tips" class="section">
+            <div class="tips-container">
+                <div class="analyzer-header">
+                    <h2><i class="fas fa-lightbulb"></i> Këshilla & Rekomandime</h2>
+                    <p class="description">Praktika të mira për sigurinë kibernetike</p>
+                </div>
+                
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <h3>Menaxhimi i Fjalëkalimeve</h3>
+                        <ul>
+                            <li>Përdorni fjalëkalime të ndryshme për çdo llogari</li>
+                            <li>Krijoni fjalëkalime me të paktën 12 karaktere</li>
+                            <li>Përdorni menaxhues fjalëkalimesh si Bitwarden ose LastPass</li>
+                            <li>Aktivizoni 2FA kudo që është e mundur</li>
+                            <li>Mos ruani fjalëkalimet në browser pa enkriptim</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-envelope-open-text"></i>
+                        </div>
+                        <h3>Njohja e Email-eve të Dyshimtë</h3>
+                        <ul>
+                            <li>Kontrolloni gjithmonë adresën e dërguesit</li>
+                            <li>Mos klikoni në link-e të dyshimtë</li>
+                            <li>Mos shkarkoni attachment-e nga dërgues të panjohur</li>
+                            <li>Verifikoni urdhërat përmes kanalit zyrtar</li>
+                            <li>Ruhuni nga email-et që kërkojnë urgjencë</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3>Siguria në Browser</h3>
+                        <ul>
+                            <li>Kontrolloni që URL-ja të fillojë me HTTPS</li>
+                            <li>Vini re ikonën e kyçjes në browser</li>
+                            <li>Mos vendosni të dhëna personale në HTTP</li>
+                            <li>Përdorni extension-e si uBlock Origin</li>
+                            <li>Pastroni cookies dhe cache rregullisht</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3>Siguria në Pajisje Mobile</h3>
+                        <ul>
+                            <li>Aktivizoni screen lock me PIN/biometrik</li>
+                            <li>Shkarkoni aplikacione vetëm nga store-e zyrtare</li>
+                            <li>Kontrolloni lejet e aplikacioneve</li>
+                            <li>Përdorni VPN në Wi-Fi publik</li>
+                            <li>Aktivizoni "Find My Device"</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h3>Përditësimet dhe Backup</h3>
+                        <ul>
+                            <li>Aktivizoni auto-update për OS dhe aplikacione</li>
+                            <li>Bëni backup të rregullt të të dhënave</li>
+                            <li>Përdorni cloud storage të enkriptuar</li>
+                            <li>Testoni backup-et periodikisht</li>
+                            <li>Mbajeni antivirus-in të përditësuar</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-user-secret"></i>
+                        </div>
+                        <h3>Rrjetet Sociale dhe Privatësia</h3>
+                        <ul>
+                            <li>Kontrolloni parametrat e privatësisë</li>
+                            <li>Mos ndani informacion të ndjeshëm</li>
+                            <li>Ruhuni nga profile-e fake</li>
+                            <li>Mos postoni lokacione në kohë reale</li>
+                            <li>Bllokoj/raportoni përmbajtje të dyshimtë</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Regular Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4><i class="fas fa-shield-alt"></i> Cyber Hygiene Platform</h4>
+                    <p>Një platformë edukative e dedikuar për të rritur vetëdijen dhe njohuritë për sigurinë kibernetike në Shqipëri.</p>
+                    <p>Misioni ynë është të edukim qytetarët për praktikat e mira të higjienës kibernetike.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4><i class="fas fa-link"></i> Lidhje të Dobishme</h4>
+                    <ul>
+                        <li><a href="#" onclick="showSection('quiz')">Quiz Interaktiv</a></li>
+                        <li><a href="#" onclick="showSection('simulations')">Shembuj Praktikë</a></li>
+                        <li><a href="#" onclick="showSection('tips')">Këshilla Sigurie</a></li>
+                        <li><a href="#" onclick="showSection('analyzer')">Analizuesi i Email-eve</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4><i class="fas fa-info-circle"></i> Informacione</h4>
+                    <ul>
+                        <li><a href="#">Rreth Nesh</a></li>
+                        <li><a href="#">Politika e Privatësisë</a></li>
+                        <li><a href="#">Termat e Përdorimit</a></li>
+                        <li><a href="#">Kontakti</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4><i class="fas fa-graduation-cap"></i> Burime Edukative</h4>
+                    <ul>
+                        <li><a href="#" target="_blank">Qendra Kombëtare e Sigurisë Kibernetike</a></li>
+                        <li><a href="#" target="_blank">NIST Cybersecurity Framework</a></li>
+                        <li><a href="#" target="_blank">KnowBe4 Security Awareness</a></li>
+                        <li><a href="#" target="_blank">SANS Security Resources</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Cyber Hygiene Platform. Të gjitha të drejtat e rezervuara. | Krijuar për edukimin e sigurisë kibernetike në Shqipëri.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Quiz Questions Data
+        const quizQuestions = [
+            {
+                question: "Cili nga këta fjalëkalime është më i sigurt?",
+                options: [
+                    "123456",
+                    "password123",
+                    "M3$hT@r1-2024!",
+                    "qwerty"
+                ],
+                correct: 2,
+                explanation: "Fjalëkalimi 'M3$hT@r1-2024!' është më i sigurt sepse kombinon shkronja të mëdha dhe të vogla, numra, dhe simbole."
+            },
+            {
+                question: "Një email që thotë 'Llogaria juaj do të mbyllet, klikoni këtu menjëherë' - çfarë duhet të bëni?",
+                options: [
+                    "Klikoj menjëherë link-un",
+                    "I lë pas dore",
+                    "Kontaktoj kompaninë përmes kanalit zyrtar",
+                    "E përcjell tek miqtë"
+                ],
+                correct: 2,
+                explanation: "Gjithmonë verifikoni email-et e dyshimta duke kontaktuar kompaninë përmes kanalit zyrtar."
+            },
+            {
+                question: "Çfarë është 2FA (Two-Factor Authentication)?",
+                options: [
+                    "Dy fjalëkalime të ndryshme",
+                    "Verifikim me dy hapa për autentikim",
+                    "Dy përdorues për një llogari",
+                    "Dy email adresa"
+                ],
+                correct: 1,
+                explanation: "2FA është një metodë sigurie që kërkon dy forma verifikimi për të hyrë në një llogari."
+            },
+            {
+                question: "Cila nga këto URL është më e sigurt?",
+                options: [
+                    "http://bank-login.com",
+                    "https://www.bank.com",
+                    "http://www.bank-security.net",
+                    "ftp://banking.com"
+                ],
+                correct: 1,
+                explanation: "HTTPS-ja siguron enkriptimin e të dhënave në transport, ndërsa HTTP nuk e bën këtë."
+            },
+            {
+                question: "Sa shpesh duhet të përditësoni software-in tuaj?",
+                options: [
+                    "Një herë në vit",
+                    "Kur keni kohë",
+                    "Sa më shpesh të jetë e mundur",
+                    "Vetëm kur prishet"
+                ],
+                correct: 2,
+                explanation: "Përditësimet e rregullta mbyllin vulnerabilitetet e sigurisë dhe janë shumë të rëndësishme."
+            },
+            {
+                question: "Çfarë informacioni NUK duhet të ndahet në rrjetet sociale?",
+                options: [
+                    "Fotot e ushqimit",
+                    "Numri i sigurimeve shoqërore",
+                    "Hobi dhe interesimet",
+                    "Opinione për filme"
+                ],
+                correct: 1,
+                explanation: "Numri i sigurimeve shoqërore është informacion shumë i ndjeshëm dhe mund të përdoret për vjedhje identiteti."
+            },
+            {
+                question: "Çfarë duhet të bëni kur lidheni në Wi-Fi publik?",
+                options: [
+                    "Përdor për gjithçka pa kufizime",
+                    "Përdor VPN dhe shmangu të dhënat e ndjeshme",
+                    "Ndaj fjalëkalimin me të tjerët",
+                    "Hap të gjitha llogaritë bankare"
+                ],
+                correct: 1,
+                explanation: "Wi-Fi publiku është i pasigurt, prandaj përdorni VPN dhe shmangni të dhënat e ndjeshme."
+            },
+            {
+                question: "Çfarë është phishing?",
+                options: [
+                    "Peshkimi në det",
+                    "Përpjekje për të vjedhur informacion personal",
+                    "Një lloj virusi",
+                    "Metodë enkriptimi"
+                ],
+                correct: 1,
+                explanation: "Phishing-u është teknikë e mashtrimit që përdoret për të vjedhur informacion personal dhe financiar."
+            },
+            {
+                question: "Sa karaktere duhet të ketë minimum një fjalëkalim i sigurt?",
+                options: [
+                    "6 karaktere",
+                    "8 karaktere",
+                    "12 karaktere",
+                    "4 karaktere"
+                ],
+                correct: 2,
+                explanation: "Fjalëkalimet e sigurt duhet të kenë të paktën 12 karaktere për të qenë të vështirë për tu thyer."
+            },
+            {
+                question: "Çfarë duhet të bëni nëse dyshoni që llogaria juaj është hakuar?",
+                options: [
+                    "Pres dhe shoh çfarë ndodh",
+                    "Ndryshoj fjalëkalimin menjëherë dhe kontaktoj suportin",
+                    "Fshij llogarinë",
+                    "Mos e përdor më atë llogari"
+                ],
+                correct: 1,
+                explanation: "Veprimi i menjëhershëm është i rëndësishëm: ndryshoni fjalëkalimin dhe kontaktoni suportin teknik."
+            }
+        ];
+
+        // Current quiz state
+        let currentQuestion = 0;
+        let userAnswers = [];
+        let quizCompleted = false;
+
+        // Navigation Functions
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.add('active');
+            
+            // Update active nav item
+            event.target.classList.add('active');
+            
+            // Initialize quiz if switching to quiz section
+            if (sectionId === 'quiz') {
+                initializeQuiz();
+            }
+            
+            // Reset simulations if switching to simulations
+            if (sectionId === 'simulations') {
+                resetSimulations();
+            }
+        }
+
+        function resetSimulations() {
+            document.querySelectorAll('.feedback').forEach(feedback => {
+                feedback.style.display = 'none';
+            });
+            document.querySelectorAll('.email-example, .website-example, .password-example, .social-example').forEach(el => {
+                el.style.transform = 'scale(1)';
+                el.style.boxShadow = 'none';
+            });
+        }
+
+        // Quiz Functions
+        function initializeQuiz() {
+            currentQuestion = 0;
+            userAnswers = [];
+            quizCompleted = false;
+            showQuestion(0);
+            updateProgressBar();
+            updateQuestionCounter();
+        }
+
+        function showQuestion(index) {
+            const question = quizQuestions[index];
+            const quizContent = document.getElementById('quizContent');
+            
+            quizContent.innerHTML = `
+                <div class="question-card">
+                    <div class="question-text">${question.question}</div>
+                    <div class="options">
+                        ${question.options.map((option, optionIndex) => `
+                            <div class="option" onclick="selectAnswer(${optionIndex})" data-option="${optionIndex}">
+                                ${String.fromCharCode(65 + optionIndex)}. ${option}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            // Restore selected answer if exists
+            if (userAnswers[index] !== undefined) {
+                const selectedOption = document.querySelector(`[data-option="${userAnswers[index]}"]`);
+                if (selectedOption) {
+                    selectedOption.classList.add('selected');
+                }
+            }
+            
+            updateButtons();
+        }
+
+        function selectAnswer(optionIndex) {
+            // Remove previous selection
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+            
+            // Add selection to clicked option
+            document.querySelector(`[data-option="${optionIndex}"]`).classList.add('selected');
+            
+            // Store answer
+            userAnswers[currentQuestion] = optionIndex;
+            
+            updateButtons();
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            
+            prevBtn.disabled = currentQuestion === 0;
+            
+            if (currentQuestion === quizQuestions.length - 1) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = userAnswers[currentQuestion] !== undefined ? 'inline-block' : 'none';
+            } else {
+                nextBtn.style.display = 'inline-block';
+                nextBtn.disabled = userAnswers[currentQuestion] === undefined;
+                submitBtn.style.display = 'none';
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion(currentQuestion);
+                updateProgressBar();
+                updateQuestionCounter();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizQuestions.length - 1 && userAnswers[currentQuestion] !== undefined) {
+                currentQuestion++;
+                showQuestion(currentQuestion);
+                updateProgressBar();
+                updateQuestionCounter();
+            }
+        }
+
+        function updateProgressBar() {
+            const progress = ((currentQuestion + 1) / quizQuestions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function updateQuestionCounter() {
+            document.getElementById('questionCounter').textContent = 
+                `Pyetja ${currentQuestion + 1} nga ${quizQuestions.length}`;
+        }
+
+        function submitQuiz() {
+            if (userAnswers.length !== quizQuestions.length) {
+                alert('Ju lutemi përgjgjuni të gjitha pyetjeve!');
+                return;
+            }
+            
+            let correctAnswers = 0;
+            userAnswers.forEach((answer, index) => {
+                if (answer === quizQuestions[index].correct) {
+                    correctAnswers++;
+                }
+            });
+            
+            const percentage = Math.round((correctAnswers / quizQuestions.length) * 100);
+            
+            let resultMessage, advice;
+            
+            if (percentage >= 80) {
+                resultMessage = "Shkëlqyer!";
+                advice = "Ju keni njohuri të mira për sigurinë kibernetike. Vazhdoni kështu!";
+            } else if (percentage >= 60) {
+                resultMessage = "Mirë!";
+                advice = "Keni një bazë të mirë, por ka vend për përmirësim. Rishikoni materialet.";
+            } else {
+                resultMessage = "Ka nevojë për përmirësim";
+                advice = "Ju rekomandojmë të studijoni më shumë për sigurinë kibernetike.";
+            }
+            
+            document.getElementById('quizContent').innerHTML = '';
+            document.querySelector('.quiz-controls').style.display = 'none';
+            document.getElementById('progressBar').style.width = '100%';
+            document.getElementById('questionCounter').textContent = 'Quiz i përfunduar!';
+            
+            const resultDiv = document.getElementById('quizResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <div style="background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; padding: 40px; border-radius: 20px; text-align: center; margin-top: 30px;">
+                    <h3 style="font-size: 2em; margin-bottom: 20px;"><i class="fas fa-trophy"></i> ${resultMessage}</h3>
+                    <div style="font-size: 3em; font-weight: 800; margin: 20px 0;">${correctAnswers}/${quizQuestions.length}</div>
+                    <p style="font-size: 1.5em; margin-bottom: 20px;">${percentage}% saktësi</p>
+                    <p style="font-size: 1.2em; margin-bottom: 30px;">${advice}</p>
+                    
+                    <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 15px; margin-top: 30px; text-align: left;">
+                        <h4 style="margin-bottom: 20px; text-align: center; font-size: 1.3em;"><i class="fas fa-clipboard-list"></i> Rishikim i Përgjigive:</h4>
+                        ${quizQuestions.map((question, index) => {
+                            const isCorrect = userAnswers[index] === question.correct;
+                            const userAnswerText = question.options[userAnswers[index]];
+                            const correctAnswerText = question.options[question.correct];
+                            
+                            return `
+                                <div style="background: ${isCorrect ? 'rgba(16, 185, 129, 0.2)' : 'rgba(239, 68, 68, 0.2)'}; 
+                                            padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+                                    <p style="font-weight: bold; margin-bottom: 10px;">
+                                        <i class="fas fa-${isCorrect ? 'check' : 'times'}"></i> Pyetja ${index + 1}: ${question.question}
+                                    </p>
+                                    <p><strong>Përgjigja juaj:</strong> ${userAnswerText}</p>
+                                    ${!isCorrect ? `<p><strong>Përgjigja e saktë:</strong> ${correctAnswerText}</p>` : ''}
+                                    <p style="font-style: italic; margin-top: 10px;"><strong>Shpjegimi:</strong> ${question.explanation}</p>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                    
+                    <button class="btn btn-primary" onclick="restartQuiz()" style="margin-top: 30px; background: rgba(255,255,255,0.2); border: 2px solid white;">
+                        <i class="fas fa-redo"></i> Përsërit Quiz-in
+                    </button>
+                </div>
+            `;
+        }
+
+        function restartQuiz() {
+            document.getElementById('quizResult').style.display = 'none';
+            document.querySelector('.quiz-controls').style.display = 'flex';
+            initializeQuiz();
+        }
+
+        // Email Analyzer Functions
+        function analyzeEmail() {
+            const emailContent = document.getElementById('emailContent').value.trim();
+            
+            if (!emailContent) {
+                alert('Ju lutem shkruani ose ngjisni email-in që dëshironi ta analizoni.');
+                return;
+            }
+            
+            // Show results section
+            document.getElementById('analysisResults').style.display = 'block';
+            
+            // Analyze email for phishing indicators
+            const analysis = performPhishingAnalysis(emailContent);
+            
+            // Display results
+            displayAnalysisResults(analysis);
+        }
+
+        function performPhishingAnalysis(emailContent) {
+            const issues = [];
+            const recommendations = [];
+            let riskScore = 0;
+            const emailLower = emailContent.toLowerCase();
+            
+            // Check for suspicious domains
+            const suspiciousDomains = [
+                'bit.ly', 'tinyurl', 'short.link', 'gov-al.com', 'bank-al.com', 
+                'paypal-verify', 'amazon-security', 'facebook-security', 'google-verify',
+                'tatimealb', 'postalb', 'raiffeisen-verify', 'bankalbania'
+            ];
+            
+            suspiciousDomains.forEach(domain => {
+                if (emailLower.includes(domain)) {
+                    issues.push(`Domain i dyshimtë i zbuluar: "${domain}"`);
+                    recommendations.push('Mos kliko linke nga domain-e të panjohura');
+                    riskScore += 20;
+                }
+            });
+            
+            // Check for urgent language
+            const urgentKeywords = [
+                'urgjent', 'menjëherë', 'do të bllokohet', 'skadon sot', 'brenda 24 orëve',
+                'konfirmo tani', 'veproni shpejt', 'emergjencë', 'suspended', 'blocked'
+            ];
+            
+            urgentKeywords.forEach(keyword => {
+                if (emailLower.includes(keyword)) {
+                    issues.push(`Gjuha urgjente e zbuluar: "${keyword}"`);
+                    recommendations.push('Shmang email-et që krijojnë urgjencë artificiale');
+                    riskScore += 15;
+                    return;
+                }
+            });
+            
+            // Check for requests for personal info
+            const personalInfoRequests = [
+                'password', 'fjalëkalim', 'numër kartele', 'cvv', 'pin', 
+                'të dhënat', 'konfirmo identitetin', 'verify account', 'update information'
+            ];
+            
+            personalInfoRequests.forEach(keyword => {
+                if (emailLower.includes(keyword)) {
+                    issues.push(`Kërkim të dhënash personale: "${keyword}"`);
+                    recommendations.push('Mos jep kurrë të dhëna personale përmes email-it');
+                    riskScore += 25;
+                    return;
+                }
+            });
+            
+            // Check for suspicious links
+            if (emailLower.includes('http://') || emailLower.includes('click here') || emailLower.includes('kliko këtu')) {
+                issues.push('Përmban linke të dyshimta për tu klikuar');
+                recommendations.push('Mos kliko linke në email-e të dyshimta');
+                riskScore += 15;
+            }
+            
+            // Check for money requests
+            const moneyKeywords = ['paguaj', 'tarifë', 'lekë', 'euro', 'dollar', 'payment', 'fee'];
+            
+            moneyKeywords.forEach(keyword => {
+                if (emailLower.includes(keyword)) {
+                    issues.push(`Kërkimë pagese të zbuluar: "${keyword}"`);
+                    recommendations.push('Institucione seriozë nuk kërkojnë pagesa përmes email-it');
+                    riskScore += 20;
+                    return;
+                }
+            });
+            
+            // Check for generic greetings
+            if (emailLower.includes('i dashur klient') || emailLower.includes('dear customer') || emailLower.includes('të dashur përdorues')) {
+                issues.push('Përshëndetje gjenerike (jo personale)');
+                recommendations.push('Email-et legjitima zakonisht të adresojnë me emër');
+                riskScore += 10;
+            }
+            
+            // Determine risk level
+            let riskLevel, riskMessage, riskColor;
+            
+            if (riskScore >= 50) {
+                riskLevel = 'RREZIK I LARTË - PHISHING';
+                riskMessage = 'Ky email ka shumë shenja phishing-u. MOS kliko asnjë link dhe mos jep asnjë informacion!';
+                riskColor = '#ef4444';
+            } else if (riskScore >= 30) {
+                riskLevel = 'RREZIK MESATAR - I DYSHIMTË';
+                riskMessage = 'Ky email ka shenja të dyshimta. Bëhu shumë i kujdesshëm dhe verifikoje burimin.';
+                riskColor = '#f59e0b';
+            } else if (riskScore >= 15) {
+                riskLevel = 'RREZIK I ULËT - KUJDES';
+                riskMessage = 'Ky email mund të jetë legjitime, por ka disa shenja që kërkojnë vëmendje.';
+                riskColor = '#f59e0b';
+            } else {
+                riskLevel = 'DUKET I SIGURT';
+                riskMessage = 'Ky email nuk ka shenja të qarta phishing-u, por gjithmonë bëhu i kujdesshëm.';
+                riskColor = '#10b981';
+            }
+            
+            // Add general recommendations if no specific issues found
+            if (recommendations.length === 0) {
+                recommendations.push('Gjithmonë verifikoje burimin e email-it');
+                recommendations.push('Mos kliko linke nëse ke dyshime');
+                recommendations.push('Kontakto organizatën direkt nëse je i pasigurt');
+            }
+            
+            return {
+                riskLevel,
+                riskMessage,
+                riskColor,
+                riskScore,
+                issues,
+                recommendations
+            };
+        }
+
+        function displayAnalysisResults(analysis) {
+            // Display risk level
+            const riskDiv = document.getElementById('riskLevel');
+            riskDiv.style.background = analysis.riskColor;
+            document.getElementById('riskTitle').innerHTML = '<i class="fas fa-shield-alt"></i> Rezultati i Analizës';
+            document.getElementById('riskScore').textContent = analysis.riskLevel;
+            document.getElementById('riskMessage').textContent = analysis.riskMessage;
+            
+            // Display issues
+            const issuesList = document.getElementById('issuesList');
+            if (analysis.issues.length > 0) {
+                issuesList.innerHTML = analysis.issues.map(issue => `<li><i class="fas fa-exclamation-circle"></i> ${issue}</li>`).join('');
+                document.getElementById('detectedIssues').style.display = 'block';
+            } else {
+                document.getElementById('detectedIssues').style.display = 'none';
+            }
+            
+            // Display recommendations
+            const recommendationsList = document.getElementById('recommendationsList');
+            recommendationsList.innerHTML = analysis.recommendations.map(rec => `<li><i class="fas fa-lightbulb"></i> ${rec}</li>`).join('');
+            
+            // Scroll to results
+            document.getElementById('analysisResults').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function clearAnalysis() {
+            document.getElementById('emailContent').value = '';
+            document.getElementById('analysisResults').style.display = 'none';
+        }
+
+        // Simulation Functions
+        function selectEmail(type, element) {
+            // Remove previous selections
+            document.querySelectorAll('.email-example').forEach(el => {
+                el.style.transform = 'scale(1)';
+                el.style.boxShadow = 'none';
+            });
+            
+            // Highlight selected
+            element.style.transform = 'scale(1.02)';
+            element.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.2)';
+            
+            const feedback = document.getElementById('emailFeedback');
+            feedback.style.display = 'block';
+            
+            if (type === 'fake') {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `
+                    <strong><i class="fas fa-times"></i> Gabim!</strong> Ky është një email phishing. Vini re:
+                    <ul style="margin-top: 15px; margin-left: 20px;">
+                        <li>Domain i rremë: "paypaI.com" (përdor 'I' në vend të 'l')</li>
+                        <li>Kërcënim urgjent: "do të mbyllet brenda 24 orëve"</li>
+                        <li>Link i dyshimtë që nuk përputhet me domain-in zyrtar</li>
+                        <li>Kërkon veprim të menjëhershëm</li>
+                    </ul>
+                `;
+            } else {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `
+                    <strong><i class="fas fa-check"></i> Saktë!</strong> Ky është një email i sigurt. Vini re:
+                    <ul style="margin-top: 15px; margin-left: 20px;">
+                        <li>Domain zyrtar: "paypal.com"</li>
+                        <li>Përmbajtje informuese pa kërcënime</li>
+                        <li>Nuk kërkon klikim të menjëhershëm në link</li>
+                        <li>Jep këshilla për siguri</li>
+                    </ul>
+                `;
+            }
+        }
+
+        function selectWebsite(type, element) {
+            // Remove previous selections
+            document.querySelectorAll('.website-example').forEach(el => {
+                el.style.transform = 'scale(1)';
+                el.style.boxShadow = 'none';
+            });
+            
+            // Highlight selected
+            element.style.transform = 'scale(1.02)';
+            element.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.2)';
+            
+            const feedback = document.getElementById('websiteFeedback');
+            feedback.style.display = 'block';
+            
+            if (type === 'fake') {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `
+                    <strong><i class="fas fa-times"></i> Gabim!</strong> Ky website është i rrezikshëm:
+                    <ul style="margin-top: 15px; margin-left: 20px;">
+                        <li>Nuk ka HTTPS (asnjë "s" pas http)</li>
+                        <li>Domain i dyshimtë (.net në vend të .com)</li>
+                        <li>Mungesë e ikonës së sigurt</li>
+                        <li>Emri i domain-it përmban fjalë të dyshimta</li>
+                    </ul>
+                `;
+            } else {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `
+                    <strong><i class="fas fa-check"></i> Saktë!</strong> Ky website është i sigurt:
+                    <ul style="margin-top: 15px; margin-left: 20px;">
+                        <li>HTTPS i aktivizuar për enkriptim</li>
+                        <li>Domain zyrtar i bankës</li>
+                        <li>Ikona e sigurisë e dukshme</li>
+                        <li>URL e saktë dhe zyrtare</li>
+                    </ul>
+                `;
+            }
+        }
+
+        function selectPassword(type, element) {
+            // Remove previous selections
+            document.querySelectorAll('.password-example').forEach(el => {
+                el.style.transform = 'scale(1)';
+                el.style.boxShadow = 'none';
+            });
+            
+            // Highlight selected
+            element.style.transform = 'scale(1.02)';
+            element.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.2)';
+            
+            const feedback = document.getElementById('passwordFeedback');
+            feedback.style.display = 'block';
+            
+            if (type === 'weak') {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `
+                    <strong><i class="fas fa-times"></i> Gabim!</strong> Ky fjalëkalim është shumë i dobët:
+                    <ul style="margin-top: 15px; margin-left: 20px;">
+                        <li>Vetëm 6 karaktere - shumë i shkurtër</li>
+                        <li>Përdor vetëm numra - e parashikueshme</li>
+                        <li>Është në listën e fjalëkalimeve më të përdorura</li>
+                        <li>Mund të thyhet në sekonda</li>
+                    </ul>
+                `;
+            } else {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `
+                    <strong><i class="fas fa-check"></i> Saktë!</strong> Ky fjalëkalim është i fortë:
+                    <ul style="margin-top: 15px; margin-left: 20px;">
+                        <li>13 karaktere - gjatësi e mirë</li>
+                        <li>Kombinon shkronja, numra dhe simbole</li>
+                        <li>Ka shkronja të mëdha dhe të vogla</li>
+                        <li>I pa-parashikueshëm dhe unik</li>
+                    </ul>
+                `;
+            }
+        }
+
+        function selectSocial(type, element) {
+            // Remove previous selections
+            document.querySelectorAll('.social-example').forEach(el => {
+                el.style.transform = 'scale(1)';
+                el.style.boxShadow = 'none';
+            });
+            
+            // Highlight selected
+            element.style.transform = 'scale(1.02)';
+            element.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.2)';
+            
+            const feedback = document.getElementById('socialFeedback');
+            feedback.style.display = 'block';
+            
+            if (type === 'fake') {
+                feedback.className = 'feedback incorrect';
+                feedback.innerHTML = `
+                    <strong><i class="fas fa-times"></i> Gabim!</strong> Ky post ka probleme sigurie:
+                    <ul style="margin-top: 15px; margin-left: 20px;">
+                        <li>Zbulon lokacionin aktual dhe kohëzgjatjen</li>
+                        <li>Informon se shtëpia është e zbrazët</li>
+                        <li>Ndan numrin personal të telefonit publikisht</li>
+                        <li>Krijon mundësi për vjedhje dhe spam</li>
+                    </ul>
+                `;
+            } else {
+                feedback.className = 'feedback correct';
+                feedback.innerHTML = `
+                    <strong><i class="fas fa-check"></i> Saktë!</strong> Ky post është i sigurt:
+                    <ul style="margin-top: 15px; margin-left: 20px;">
+                        <li>Nuk zbulon lokacionin aktual</li>
+                        <li>Nuk jep informata personale të ndjeshme</li>
+                        <li>Ndan kujtime pa rreziqe sigurie</li>
+                        <li>Mban privatësinë dhe sigurinë personale</li>
+                    </ul>
+                `;
+            }
+        }
+
+        // Initialize the platform
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+        });
+
+        // Handle navigation clicks properly
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const sectionId = this.getAttribute('onclick').match(/'([^']+)'/)[1];
+                
+                // Update active nav item
+                document.querySelectorAll('.nav-item').forEach(navItem => {
+                    navItem.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Show section
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                document.getElementById(sectionId).classList.add('active');
+                
+                // Initialize section-specific functionality
+                if (sectionId === 'quiz') {
+                    initializeQuiz();
+                }
+                if (sectionId === 'simulations') {
+                    resetSimulations();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
